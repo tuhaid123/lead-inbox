@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Syncrux Lead Inbox | Preview</title>
+<title>Lead Inbox</title>
+<meta name="theme-color" content="#eef1f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +15,7 @@
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;overflow-x:clip}
 .top{background:var(--ink);color:#cbd5e1;font-size:13px;text-align:center;padding:9px 16px}
 .top b{color:#fff}
-.page{max-width:1180px;margin:0 auto;padding:28px max(16px,4vw) 48px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start}
+.page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
 .pitch h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
 .pitch h1 span{color:var(--brand)}
 .pitch p.lead{font-size:17px;color:#334155;max-width:540px;margin-bottom:24px}
@@ -24,7 +26,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink
 .cta{display:inline-block;background:var(--brand);color:#fff;font-weight:600;padding:13px 20px;border-radius:10px;text-decoration:none}
 .small{font-size:13px;color:var(--muted);margin-top:12px}
 /* phone */
-.phone{background:#0b1220;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(15,23,42,.25);position:sticky;top:20px}
+.phone{width:390px;max-width:100%;background:#0b1220;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(15,23,42,.25)}
 .screen{background:var(--bg);border-radius:34px;overflow:hidden;height:760px;display:flex;flex-direction:column;position:relative}
 .status{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:13px;font-weight:600}
 .apphead{padding:8px 18px 12px}
@@ -79,32 +81,18 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink
 .sw:after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
 .sw.off{background:#cbd5e1}.sw.off:after{left:3px}
 textarea{width:100%;font:14px Inter;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
-@media (max-width:900px){.page{grid-template-columns:1fr;gap:28px}.phone{position:static;max-width:400px;margin:0 auto}}
-@media (max-width:460px){.page{padding-top:18px}.phone{padding:0;border-radius:0;background:none;box-shadow:none}.screen{border-radius:20px;height:720px}.feat{grid-template-columns:1fr}}
+
+@media (max-width:500px){.page{padding:0;display:block}.phone{width:100%;padding:0;border-radius:0;background:none;box-shadow:none}.screen{border-radius:0;height:100vh;height:100dvh}.status{display:none}.apphead{padding-top:calc(14px + env(safe-area-inset-top,0px))}.nav{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+.demo{font-size:11px;color:#94a3b8;margin-top:2px}
 </style>
 </head>
 <body>
-<div class="top"><b>App preview</b> built by Syncrux<span id="forName"></span>. Sample data shown.</div>
-
 <div class="page">
- <section class="pitch">
-  <h1>Never lose a client to a <span>missed call</span> or a buried text again.</h1>
-  <p class="lead">Your AI receptionist answers every call, texts back anyone you miss, filters out spam, and drops every real lead into one simple inbox on your phone.</p>
-  <div class="feat">
-   <div><b>AI answers your calls</b><span>Picks up 24/7 in a friendly voice, answers questions and books appointments.</span></div>
-   <div><b>Instant text-back</b><span>Missed a call? The caller gets a text within seconds so they don't move on.</span></div>
-   <div><b>Spam stays out</b><span>Robocalls and junk texts are filtered so real clients never get buried.</span></div>
-   <div><b>One lead inbox</b><span>Every call and text, with a summary, in one place. Tap to call or reply.</span></div>
-  </div>
-  <a class="cta" href="#demo" onclick="openLead(0);return false">Tap a lead in the app to try it</a>
-  <p class="small">Free setup. Works with your current business number.</p>
- </section>
-
  <div class="phone" id="demo">
   <div class="screen" id="screen">
    <div class="status"><span>9:41</span><span>●●● 5G</span></div>
    <div id="vInbox">
-    <div class="apphead"><small id="hello">Good morning</small><h2>Lead Inbox</h2></div>
+    <div class="apphead"><small id="hello">Good morning</small><h2>Lead Inbox</h2><div class="demo">Preview with sample data</div></div>
     <div class="stats">
      <div class="stat"><b id="sAns">14</b><span>Calls answered by AI</span></div>
      <div class="stat"><b id="sBook">5</b><span>Booked this week</span></div>
@@ -151,7 +139,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let filter='leads';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);const nm=(params.get('for')||'').replace(/[^A-Za-z \-']/g,'').slice(0,30);
-if(nm){$('forName').textContent=' for '+nm;}
+
 const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm.split(' ')[0]:'');
 function row(l,i,kind){const [lb,cl]=label[l.st];const ini=l.n.match(/[A-Za-z]/)?l.n.replace(/[^A-Za-z ]/g,'').trim().split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'#';
  return `<div class="item" data-i="${i}" data-k="${kind}"><div class="av" style="background:${l.st==='spam'?'#94a3b8':colors[i%colors.length]}">${esc(ini||'?')}</div><div><h4>${esc(l.n)}</h4><p>${esc(l.sum)}</p><span class="pill ${cl}">${lb}</span><span class="src">${esc(l.src)}</span></div><div class="when">${esc(l.when)}</div></div>`}
@@ -169,7 +157,7 @@ window.openLead=function(i){const l=leads[i];const [lb,cl]=label[l.st];
  <div class="actions"><button class="btn b2" id="cb">Call back</button><button class="btn b1" id="mb">${l.st==='booked'?'Send reminder':'Mark booked'}</button></div>`;
  $('sheet').hidden=false;
  $('bk').onclick=()=>{$('sheet').hidden=true;render()};
- $('cb').onclick=()=>toast('Preview: this would call '+l.n);
+ $('cb').onclick=()=>toast('Calling '+l.n+'... (preview)');
  $('mb').onclick=()=>{if(l.st==='booked'){toast('Reminder text sent (preview)')}else{l.st='booked';$('stp').className='pill p-booked';$('stp').textContent='Booked';$('mb').textContent='Send reminder';toast('Marked as booked')}};}
 $('list').addEventListener('click',e=>{const it=e.target.closest('.item');if(!it)return;if(it.dataset.k==='l')openLead(+it.dataset.i);else toast('Blocked spam, nothing to do')});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;render()});
