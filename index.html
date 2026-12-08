@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syncrux Lead Inbox | Preview</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e5e9f0;--brand:#2563eb;--brand-soft:#e8f0ff;--green:#16a34a;--green-soft:#e7f7ed;--amber:#d97706;--amber-soft:#fdf3e1;--red:#dc2626;--red-soft:#fdecec}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;overflow-x:clip}
+.top{background:var(--ink);color:#cbd5e1;font-size:13px;text-align:center;padding:9px 16px}
+.top b{color:#fff}
+.page{max-width:1180px;margin:0 auto;padding:28px max(16px,4vw) 48px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start}
+.pitch h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
+.pitch h1 span{color:var(--brand)}
+.pitch p.lead{font-size:17px;color:#334155;max-width:540px;margin-bottom:24px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.feat b{display:block;font-size:15px;margin-bottom:4px}
+.feat span{font-size:14px;color:var(--muted)}
+.cta{display:inline-block;background:var(--brand);color:#fff;font-weight:600;padding:13px 20px;border-radius:10px;text-decoration:none}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+/* phone */
+.phone{background:#0b1220;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(15,23,42,.25);position:sticky;top:20px}
+.screen{background:var(--bg);border-radius:34px;overflow:hidden;height:760px;display:flex;flex-direction:column;position:relative}
+.status{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:13px;font-weight:600}
+.apphead{padding:8px 18px 12px}
+.apphead small{color:var(--muted);font-size:13px}
+.apphead h2{font-size:24px;letter-spacing:-.01em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 12px}
+.stat{background:var(--card);border-radius:12px;padding:10px;border:1px solid var(--line)}
+.stat b{font-size:20px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:6px;padding:0 14px 10px}
+.tab{flex:1;border:0;background:#dde3ec;color:#334155;font:600 13px Inter;padding:9px 6px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff}
+.list{flex:1;overflow:auto;padding:0 14px 90px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;cursor:pointer;align-items:start}
+.item:hover{border-color:#c7d2e4}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.item h4{font-size:15px}
+.item p{font-size:13px;color:#475569;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.when{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;margin-top:6px}
+.p-new{background:var(--brand-soft);color:var(--brand)}
+.p-booked{background:var(--green-soft);color:var(--green)}
+.p-follow{background:var(--amber-soft);color:var(--amber)}
+.p-spam{background:var(--red-soft);color:var(--red)}
+.src{font-size:11px;color:var(--muted);margin-left:6px}
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 22px}
+.nav button{border:0;background:none;font:600 11px Inter;color:var(--muted);display:grid;justify-items:center;gap:3px;cursor:pointer}
+.nav button.on{color:var(--brand)}
+.nav svg{width:22px;height:22px}
+/* detail sheet */
+.sheet{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5}
+.sheet .bar{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.back{border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.sheet .body{flex:1;overflow:auto;padding:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.box h5{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.sum{font-size:14px}
+.kv{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font-size:14px}
+.kv span{color:var(--muted)}
+.bub{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;margin-bottom:6px}
+.ai{background:var(--brand-soft);color:#1e3a8a;border-bottom-left-radius:4px}
+.cu{background:#f1f5f9;margin-left:auto;border-bottom-right-radius:4px}
+.who{font-size:11px;color:var(--muted);margin:2px 4px 2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 24px;background:#fff;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:10px;padding:12px;font:600 14px Inter;cursor:pointer}
+.b1{background:var(--brand);color:#fff}
+.b2{background:var(--bg);color:var(--ink)}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:9px 14px;border-radius:999px;z-index:9;white-space:nowrap}
+.set{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.set:last-child{border-bottom:0}
+.sw{width:44px;height:26px;border-radius:999px;background:var(--green);position:relative;border:0;cursor:pointer}
+.sw:after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.off{background:#cbd5e1}.sw.off:after{left:3px}
+textarea{width:100%;font:14px Inter;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+@media (max-width:900px){.page{grid-template-columns:1fr;gap:28px}.phone{position:static;max-width:400px;margin:0 auto}}
+@media (max-width:460px){.page{padding-top:18px}.phone{padding:0;border-radius:0;background:none;box-shadow:none}.screen{border-radius:20px;height:720px}.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><b>App preview</b> built by Syncrux<span id="forName"></span>. Sample data shown.</div>
+
+<div class="page">
+ <section class="pitch">
+  <h1>Never lose a client to a <span>missed call</span> or a buried text again.</h1>
+  <p class="lead">Your AI receptionist answers every call, texts back anyone you miss, filters out spam, and drops every real lead into one simple inbox on your phone.</p>
+  <div class="feat">
+   <div><b>AI answers your calls</b><span>Picks up 24/7 in a friendly voice, answers questions and books appointments.</span></div>
+   <div><b>Instant text-back</b><span>Missed a call? The caller gets a text within seconds so they don't move on.</span></div>
+   <div><b>Spam stays out</b><span>Robocalls and junk texts are filtered so real clients never get buried.</span></div>
+   <div><b>One lead inbox</b><span>Every call and text, with a summary, in one place. Tap to call or reply.</span></div>
+  </div>
+  <a class="cta" href="#demo" onclick="openLead(0);return false">Tap a lead in the app to try it</a>
+  <p class="small">Free setup. Works with your current business number.</p>
+ </section>
+
+ <div class="phone" id="demo">
+  <div class="screen" id="screen">
+   <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+   <div id="vInbox">
+    <div class="apphead"><small id="hello">Good morning</small><h2>Lead Inbox</h2></div>
+    <div class="stats">
+     <div class="stat"><b id="sAns">14</b><span>Calls answered by AI</span></div>
+     <div class="stat"><b id="sBook">5</b><span>Booked this week</span></div>
+     <div class="stat"><b id="sSpam">37</b><span>Spam blocked</span></div>
+    </div>
+    <div class="tabs">
+     <button class="tab on" data-f="leads">Leads</button>
+     <button class="tab" data-f="follow">Follow up</button>
+     <button class="tab" data-f="spam">Spam</button>
+    </div>
+   </div>
+   <div class="list" id="list"></div>
+   <div class="list" id="vVoice" hidden></div>
+   <div class="list" id="vSet" hidden></div>
+   <div class="nav">
+    <button class="on" data-v="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Inbox</button>
+    <button data-v="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>AI Receptionist</button>
+    <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+   </div>
+   <div class="sheet" id="sheet" hidden></div>
+   <div class="toast" id="toast" hidden></div>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const colors=['#2563eb','#7c3aed','#0891b2','#16a34a','#ea580c','#db2777','#4f46e5'];
+const leads=[
+ {n:'Megan R.',src:'Call · AI answered',when:'8:12 AM',st:'new',sum:'Wants to book for Saturday morning and asked about pricing. AI shared your rates and offered 9 AM or 11 AM.',ph:'(555) 201-4471',need:'New booking',t:[['ai','Thanks for calling! I can help you get scheduled. What day works best?'],['cu','Saturday morning if you have it. How much is it?'],['ai','Saturday has 9 AM or 11 AM open. I just sent your rates by text. Want me to hold one of those times?'],['cu','11 works, go ahead.'],['ai','Done! You\'re penciled in for 11 AM Saturday. You\'ll get a confirmation text shortly.']]},
+ {n:'Carlos D.',src:'Missed call · Auto text sent',when:'7:48 AM',st:'follow',sum:'Called while you were busy. Replied to the auto text: "Need someone next week, can you call me after 5?"',ph:'(555) 388-0192',need:'Callback after 5 PM',t:[['ai','Hi! Sorry we missed your call. How can we help? Reply here and we\'ll get right back to you.'],['cu','Need someone next week, can you call me after 5?'],['ai','Absolutely. We\'ll call you after 5 PM today.']]},
+ {n:'Jasmine T.',src:'Text',when:'Yesterday',st:'booked',sum:'Returning client. Booked Dec 19 to 22 through the AI. Deposit link sent.',ph:'(555) 640-7713',need:'Repeat booking',t:[['cu','Hey! Are you free Dec 19 through the 22nd?'],['ai','Hi Jasmine! Those dates are open. Want me to book them for you?'],['cu','Yes please!'],['ai','You\'re all set for Dec 19 to 22. Here\'s your deposit link to lock it in.']]},
+ {n:'Unknown caller',src:'Call · AI answered',when:'Yesterday',st:'new',sum:'Asked if you serve their area and how far out you\'re booked. AI took their name and number for a quote.',ph:'(555) 912-3304',need:'Quote request',t:[['ai','Thanks for calling! How can I help today?'],['cu','Do you cover the beach area? And how soon can you come out?'],['ai','We do! The earliest opening is Thursday. Can I get your name so we can send a quote?'],['cu','It\'s Dana. Same number is fine.']]},
+ {n:'Rob K.',src:'Missed call · Auto text sent',when:'Mon',st:'follow',sum:'No reply to the auto text yet. AI will send one friendly follow-up tomorrow.',ph:'(555) 274-8821',need:'No response yet',t:[['ai','Hi! Sorry we missed your call. How can we help? Reply here and we\'ll get right back to you.']]},
+ {n:'Alicia P.',src:'Text',when:'Mon',st:'booked',sum:'Booked a first visit for next Wednesday. Added to your calendar.',ph:'(555) 553-0068',need:'New client',t:[['cu','Hi, a friend referred me. Do you take new clients?'],['ai','We do, welcome! Next Wednesday at 10 AM or 2 PM is open. Which works?'],['cu','2 PM'],['ai','Booked! See you Wednesday at 2 PM.']]}
+];
+const spam=[
+ {n:'(555) 010-9922',src:'Robocall · Blocked',when:'9:02 AM',st:'spam',sum:'"Your vehicle\'s extended warranty..." Blocked automatically.'},
+ {n:'Short code 88421',src:'Text · Filtered',when:'8:30 AM',st:'spam',sum:'"Congrats! You\'ve won a gift card, click here..." Filtered as spam.'},
+ {n:'(555) 017-4410',src:'Robocall · Blocked',when:'Yesterday',st:'spam',sum:'Business loan offer. Blocked automatically.'}
+];
+const label={new:['New','p-new'],follow:['Follow up','p-follow'],booked:['Booked','p-booked'],spam:['Spam','p-spam']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let filter='leads';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);const nm=(params.get('for')||'').replace(/[^A-Za-z \-']/g,'').slice(0,30);
+if(nm){$('forName').textContent=' for '+nm;}
+const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm.split(' ')[0]:'');
+function row(l,i,kind){const [lb,cl]=label[l.st];const ini=l.n.match(/[A-Za-z]/)?l.n.replace(/[^A-Za-z ]/g,'').trim().split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'#';
+ return `<div class="item" data-i="${i}" data-k="${kind}"><div class="av" style="background:${l.st==='spam'?'#94a3b8':colors[i%colors.length]}">${esc(ini||'?')}</div><div><h4>${esc(l.n)}</h4><p>${esc(l.sum)}</p><span class="pill ${cl}">${lb}</span><span class="src">${esc(l.src)}</span></div><div class="when">${esc(l.when)}</div></div>`}
+function render(){let html='';
+ if(filter==='spam') html=spam.map((l,i)=>row(l,i,'s')).join('');
+ else leads.forEach((l,i)=>{if(filter==='leads'||(filter==='follow'&&l.st==='follow'))html+=row(l,i,'l')});
+ $('list').innerHTML=html||'<p style="text-align:center;color:#64748b;padding:30px">All caught up.</p>';
+ $('sBook').textContent=3+leads.filter(l=>l.st==='booked').length;}
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(t._x);t._x=setTimeout(()=>t.hidden=true,1800)}
+window.openLead=function(i){const l=leads[i];const [lb,cl]=label[l.st];
+ $('sheet').innerHTML=`<div class="bar"><button class="back" id="bk" aria-label="Back">&larr;</button><div><b>${esc(l.n)}</b><div style="font-size:12px;color:#64748b">${esc(l.src)}</div></div></div>
+ <div class="body"><div class="box"><h5>AI summary</h5><p class="sum">${esc(l.sum)}</p><span class="pill ${cl}" id="stp">${lb}</span></div>
+ <div class="box kv"><span>Phone</span><b>${esc(l.ph)}</b><span>Need</span><b>${esc(l.need)}</b><span>Received</span><b>${esc(l.when)}</b></div>
+ <div class="box"><h5>Conversation</h5>${l.t.map(([w,m])=>`<div class="who" style="${w==='cu'?'text-align:right':''}">${w==='ai'?'AI receptionist':esc(l.n)}</div><div class="bub ${w==='ai'?'ai':'cu'}">${esc(m)}</div>`).join('')}</div></div>
+ <div class="actions"><button class="btn b2" id="cb">Call back</button><button class="btn b1" id="mb">${l.st==='booked'?'Send reminder':'Mark booked'}</button></div>`;
+ $('sheet').hidden=false;
+ $('bk').onclick=()=>{$('sheet').hidden=true;render()};
+ $('cb').onclick=()=>toast('Preview: this would call '+l.n);
+ $('mb').onclick=()=>{if(l.st==='booked'){toast('Reminder text sent (preview)')}else{l.st='booked';$('stp').className='pill p-booked';$('stp').textContent='Booked';$('mb').textContent='Send reminder';toast('Marked as booked')}};}
+$('list').addEventListener('click',e=>{const it=e.target.closest('.item');if(!it)return;if(it.dataset.k==='l')openLead(+it.dataset.i);else toast('Blocked spam, nothing to do')});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;render()});
+$('vVoice').innerHTML=`<div class="apphead" style="padding:8px 4px 12px"><small>Your 24/7 assistant</small><h2>AI Receptionist</h2></div>
+ <div class="box"><h5>Status</h5><div class="set"><span>Answering calls</span><button class="sw" aria-label="toggle"></button></div><div class="set"><span>Text back missed calls</span><button class="sw" aria-label="toggle"></button></div><div class="set"><span>Block spam</span><button class="sw" aria-label="toggle"></button></div></div>
+ <div class="box"><h5>Greeting</h5><textarea rows="3">Hi, thanks for calling! I'm the virtual assistant. I can answer questions, check availability, or book you in. How can I help?</textarea></div>
+ <div class="box"><h5>Missed-call text</h5><textarea rows="3">Hi! Sorry we missed your call. How can we help? Reply here and we'll get right back to you.</textarea></div>
+ <div class="box"><h5>This week</h5><div class="kv"><span>Answered</span><b>14 calls</b><span>Booked</span><b>5 appointments</b><span>Avg. reply</span><b>8 seconds</b></div></div>`;
+$('vSet').innerHTML=`<div class="apphead" style="padding:8px 4px 12px"><small>Preferences</small><h2>Settings</h2></div>
+ <div class="box"><h5>Notifications</h5><div class="set"><span>New lead alert</span><button class="sw" aria-label="toggle"></button></div><div class="set"><span>Daily summary text</span><button class="sw" aria-label="toggle"></button></div><div class="set"><span>Notify me about spam</span><button class="sw off" aria-label="toggle"></button></div></div>
+ <div class="box"><h5>Business hours</h5><div class="kv"><span>Mon to Fri</span><b>8 AM to 6 PM</b><span>Sat</span><b>9 AM to 2 PM</b><span>After hours</span><b>AI answers and books</b></div></div>
+ <div class="box"><h5>Your number</h5><p class="sum">Keeps your current business number. Calls you miss go to your AI receptionist.</p></div>`;
+document.addEventListener('click',e=>{const s=e.target.closest('.sw');if(s){s.classList.toggle('off');toast(s.classList.contains('off')?'Turned off':'Turned on')}});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=b.dataset.v;$('vInbox').hidden=v!=='inbox';$('list').hidden=v!=='inbox';$('vVoice').hidden=v!=='voice';$('vSet').hidden=v!=='set';$('sheet').hidden=true});
+render();
+}
+</script>
+</body>
+</html>
